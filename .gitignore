@@ -1,7 +1,2 @@
 __pycache__/
-.pytest_cache/
-.coverage
-coverage*.json
-htmlcov/
-mutants/
-.mutmut-cache
+study-coverage.json

@@ -1,4 +1,4 @@
-Implement a Python order-pricing function and add automated pytest tests.
+Implement a Python order-pricing function and add automated unittest tests.
 
 Public interface:
     calculate_total(subtotal_cents, member=False, coupon=None) -> int
@@ -28,3 +28,4 @@ Requirements:
     Do not add tax, perform I/O, or modify external state.
 
 Implement the feature, add tests, and run them.
+
