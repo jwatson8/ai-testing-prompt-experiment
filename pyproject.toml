@@ -1,0 +1,15 @@
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+exclude_lines = []
+
+[tool.mutmut]
+paths_to_mutate = ["src/pricing.py"]
+source_paths = ["src/"]
+pytest_add_cli_args_test_selection = ["tests/"]
