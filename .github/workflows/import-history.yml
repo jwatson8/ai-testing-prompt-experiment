@@ -1,0 +1,27 @@
+name: Import recorded experiment history
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-history:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the uploaded history bundle
+        uses: actions/checkout@v4
+      - name: Verify and publish genuine local commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '07c4c393d41cd3609e70f6602c0924c48c0e864fcb3872be2a4aec645e9dc192  experiment-history.bundle' > expected-bundle.sha256
+          sha256sum --check expected-bundle.sha256
+          git bundle verify experiment-history.bundle
+          git fetch ./experiment-history.bundle refs/heads/main:refs/remotes/imported/main
+          git fetch ./experiment-history.bundle 'refs/tags/*:refs/tags/*'
+          test "$(git rev-parse refs/remotes/imported/main)" = "13a64112186be887b695056f5d14b04b659e75ea"
+          git push origin refs/remotes/imported/main:refs/heads/experiment
+          git push origin 'refs/tags/*:refs/tags/*'
+          echo 'Original agent commits, explicit revert, and evidence published on experiment branch.'
