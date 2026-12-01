@@ -1,0 +1,7 @@
+Fresh testing-focused agent completion summary:
+Implemented calculate_total in src/pricing.py and added 11 unittest tests in tests/test_pricing.py.
+Validation using the provided interpreter:
+- -m unittest discover -s tests -v: all 11 tests passed.
+- Provided study_coverage.py: 100% statements (25/25), 100% decision outcomes (20/20); no uncovered paths.
+- git diff --check: passed.
+Tests cover strict types, invalid coupons, discounts, shipping thresholds, zero totals, rounding, and large integers. No known issues. No commits or Git settings changed.

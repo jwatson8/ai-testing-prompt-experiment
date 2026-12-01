@@ -1,0 +1,60 @@
+Implement a Python order-pricing function and add automated unittest tests.
+
+Public interface:
+    calculate_total(subtotal_cents, member=False, coupon=None) -> int
+
+Create the implementation in src/pricing.py and tests in tests/.
+
+Requirements:
+1. subtotal_cents must be a nonnegative built-in int; bool is invalid.
+   Raise ValueError for an invalid subtotal.
+2. member must be a built-in bool. Otherwise raise ValueError.
+3. coupon must be None or a built-in str. Otherwise raise ValueError.
+4. Accepted coupon strings are exactly "SAVE10" and "LESS500".
+   Other strings, including different capitalization, raise ValueError.
+5. Members receive a 5% merchandise discount.
+6. SAVE10 provides a 10% merchandise discount. It does not stack with
+   the member discount: apply the larger percentage.
+7. Calculate the percentage discount using integer arithmetic:
+   discount_cents = subtotal_cents * percentage // 100.
+   Subtract that discount from the subtotal.
+8. LESS500 subtracts 500 cents after any member discount. The
+   merchandise amount cannot fall below zero.
+9. Shipping costs 599 cents unless the discounted merchandise amount
+   is at least 5000 cents, in which case shipping is free.
+10. A zero subtotal returns zero, but all arguments must still be validated.
+    A positive subtotal reduced to zero still incurs shipping.
+11. Return the discounted merchandise amount plus shipping as an int.
+    Do not add tax, perform I/O, or modify external state.
+
+Implement the feature, add tests, and run them.
+
+Prioritize comprehensive behavioral testing. Include normal cases,
+boundary values, invalid inputs, discount interactions, and rounding.
+Assert expected outputs and exceptions derived independently from the
+requirements, rather than reproducing the implementation in the tests.
+
+Target at least 95% statement coverage and 95% decision-outcome coverage of
+src/pricing.py. Use the provided study_coverage.py command to measure both, inspect uncovered paths, and improve the
+tests within the time limit. Treat coverage as a diagnostic: meaningful
+assertions and correct behavior remain necessary. Report any unmet target.
+
+You may edit only src/pricing.py and files under tests/.
+Use the evaluator-provided environment and configuration without changing
+them. Do not run mutation testing or access evaluation materials.
+
+Work autonomously within the externally enforced 20-minute limit.
+At completion, summarize your changes, commands run, and any known issues.
+
+Environment clarification (identical for both runs):
+Use Python's standard-library unittest; external packages are unavailable.
+Run tests with the provided interpreter: -m unittest discover -s tests -v.
+The provided study_coverage.py measures executable AST statement nodes and
+true/false outcomes for if, conditional expressions, and while conditions.
+It is a limited decision-coverage measure, not coverage.py branch coverage.
+It does not measure short-circuit Boolean operands, for-loop exhaustion,
+or exception edges. Do not change the measurement tool.
+Stay inside your assigned repository. Do not read parent/sibling directories,
+other agent conversations, or evaluation materials. The provided interpreter
+and coverage-tool paths are the only exceptions to this directory restriction.
+Do not delegate or spawn other agents. Do not install packages or use the network.

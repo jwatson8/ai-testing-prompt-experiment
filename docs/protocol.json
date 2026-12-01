@@ -1,0 +1,21 @@
+{
+  "experiment": "GitHub demonstration rerun; separate from original pilot",
+  "prepared_utc": "2026-12-01T00:14:05.295174+00:00",
+  "baseline_commit": "8dd1cf22bc2a74c7daa1e862979327fcd02ea6f3",
+  "task_tree_sha": "48bcf1b7b5956e3a2739006623558c242f681c05",
+  "conditions": [
+    "normal",
+    "testing"
+  ],
+  "order": "normal then testing",
+  "prompts": "same amended unittest prompts used in original pilot",
+  "agents": "fresh conversations; no history fork; same inherited model and reasoning settings",
+  "deadline_seconds": 1200,
+  "primary_evaluation": "frozen original 263 checks and 24 common faults",
+  "secondary": "same limited AST coverage and own-code AST mutation operators",
+  "cost": "tokens and charges unavailable from collaboration interface",
+  "isolation": "agents receive shallow clones of baseline-equivalent trees; no earlier solution in clone history; shared host is instruction-restricted, not OS-isolated",
+  "history": "baseline, normal submission, explicit git revert of normal submission, testing submission, evidence publication",
+  "authorship": "actual fresh agent outputs; harness records commits; no fabricated historical agent actions",
+  "analysis": "report rerun separately; do not replace original pilot or slides silently"
+}

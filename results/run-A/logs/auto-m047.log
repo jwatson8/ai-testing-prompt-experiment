@@ -1,0 +1,196 @@
+
+test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) ... 
+  test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) (subtotal=1) ... FAIL
+  test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) (subtotal=4999) ... FAIL
+test_discount_combinations (test_pricing.PricingTests.test_discount_combinations) ... ok
+test_invalid_coupons_including_when_subtotal_zero (test_pricing.PricingTests.test_invalid_coupons_including_when_subtotal_zero) ... ok
+test_invalid_members_including_when_subtotal_zero (test_pricing.PricingTests.test_invalid_members_including_when_subtotal_zero) ... ok
+test_invalid_subtotals (test_pricing.PricingTests.test_invalid_subtotals) ... ok
+test_large_integer_arithmetic_and_return_type (test_pricing.PricingTests.test_large_integer_arithmetic_and_return_type) ... ok
+test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) ... 
+  test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=19, member=True, coupon=None) ... FAIL
+  test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=20, member=True, coupon=None) ... FAIL
+  test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=101, member=True, coupon=None) ... FAIL
+  test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=9, member=False, coupon='SAVE10') ... FAIL
+  test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=10, member=False, coupon='SAVE10') ... FAIL
+  test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=109, member=True, coupon='SAVE10') ... FAIL
+  test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=1001, member=True, coupon='LESS500') ... FAIL
+test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) ... 
+  test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) (subtotal=1, member=False) ... FAIL
+  test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) (subtotal=499, member=False) ... FAIL
+  test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) (subtotal=500, member=False) ... FAIL
+  test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) (subtotal=500, member=True) ... FAIL
+  test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) (subtotal=526, member=True) ... FAIL
+test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) ... FAIL
+test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) ... 
+  test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) (subtotal=5262, member=True, coupon=None) ... FAIL
+  test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) (subtotal=5554, member=False, coupon='SAVE10') ... FAIL
+  test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) (subtotal=5554, member=True, coupon='SAVE10') ... FAIL
+  test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) (subtotal=5499, member=False, coupon='LESS500') ... FAIL
+  test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) (subtotal=5788, member=True, coupon='LESS500') ... FAIL
+test_zero_subtotal_with_every_valid_option (test_pricing.PricingTests.test_zero_subtotal_with_every_valid_option) ... ok
+
+======================================================================
+FAIL: test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) (subtotal=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 18, in test_defaults_and_plain_shipping_threshold
+    self.assertEqual(calculate_total(subtotal), expected)
+AssertionError: 601 != 600
+
+======================================================================
+FAIL: test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) (subtotal=4999)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 18, in test_defaults_and_plain_shipping_threshold
+    self.assertEqual(calculate_total(subtotal), expected)
+AssertionError: 5599 != 5598
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=19, member=True, coupon=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 45, in test_percentage_discount_rounds_down_before_subtraction
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 619 != 618
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=20, member=True, coupon=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 45, in test_percentage_discount_rounds_down_before_subtraction
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 619 != 618
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=101, member=True, coupon=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 45, in test_percentage_discount_rounds_down_before_subtraction
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 696 != 695
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=9, member=False, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 45, in test_percentage_discount_rounds_down_before_subtraction
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 609 != 608
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=10, member=False, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 45, in test_percentage_discount_rounds_down_before_subtraction
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 609 != 608
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=109, member=True, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 45, in test_percentage_discount_rounds_down_before_subtraction
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 699 != 698
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) (subtotal=1001, member=True, coupon='LESS500')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 45, in test_percentage_discount_rounds_down_before_subtraction
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 1051 != 1050
+
+======================================================================
+FAIL: test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) (subtotal=1, member=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 73, in test_positive_subtotal_reduced_to_zero_still_has_shipping
+    self.assertEqual(calculate_total(subtotal, member, "LESS500"), 599)
+AssertionError: 600 != 599
+
+======================================================================
+FAIL: test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) (subtotal=499, member=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 73, in test_positive_subtotal_reduced_to_zero_still_has_shipping
+    self.assertEqual(calculate_total(subtotal, member, "LESS500"), 599)
+AssertionError: 600 != 599
+
+======================================================================
+FAIL: test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) (subtotal=500, member=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 73, in test_positive_subtotal_reduced_to_zero_still_has_shipping
+    self.assertEqual(calculate_total(subtotal, member, "LESS500"), 599)
+AssertionError: 600 != 599
+
+======================================================================
+FAIL: test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) (subtotal=500, member=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 73, in test_positive_subtotal_reduced_to_zero_still_has_shipping
+    self.assertEqual(calculate_total(subtotal, member, "LESS500"), 599)
+AssertionError: 600 != 599
+
+======================================================================
+FAIL: test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) (subtotal=526, member=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 73, in test_positive_subtotal_reduced_to_zero_still_has_shipping
+    self.assertEqual(calculate_total(subtotal, member, "LESS500"), 599)
+AssertionError: 600 != 599
+
+======================================================================
+FAIL: test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 74, in test_positive_subtotal_reduced_to_zero_still_has_shipping
+    self.assertEqual(calculate_total(501, False, "LESS500"), 600)
+AssertionError: 601 != 600
+
+======================================================================
+FAIL: test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) (subtotal=5262, member=True, coupon=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 62, in test_shipping_uses_merchandise_after_all_discounts
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 5599 != 5598
+
+======================================================================
+FAIL: test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) (subtotal=5554, member=False, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 62, in test_shipping_uses_merchandise_after_all_discounts
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 5599 != 5598
+
+======================================================================
+FAIL: test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) (subtotal=5554, member=True, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 62, in test_shipping_uses_merchandise_after_all_discounts
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 5599 != 5598
+
+======================================================================
+FAIL: test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) (subtotal=5499, member=False, coupon='LESS500')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 62, in test_shipping_uses_merchandise_after_all_discounts
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 5599 != 5598
+
+======================================================================
+FAIL: test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) (subtotal=5788, member=True, coupon='LESS500')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 62, in test_shipping_uses_merchandise_after_all_discounts
+    self.assertEqual(calculate_total(subtotal, member, coupon), expected)
+AssertionError: 5599 != 5598
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.008s
+
+FAILED (failures=20)

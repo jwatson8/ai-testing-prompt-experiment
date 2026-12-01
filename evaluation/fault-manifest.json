@@ -1,0 +1,122 @@
+[
+  {
+    "id": "shipping_strict_threshold",
+    "old": "merchandise >= 5000",
+    "new": "merchandise > 5000"
+  },
+  {
+    "id": "shipping_before_discount",
+    "old": "merchandise >= 5000",
+    "new": "subtotal_cents >= 5000"
+  },
+  {
+    "id": "shipping_fee_off_by_one",
+    "old": "else 599",
+    "new": "else 600"
+  },
+  {
+    "id": "shipping_threshold_off_by_one",
+    "old": "merchandise >= 5000",
+    "new": "merchandise >= 4999"
+  },
+  {
+    "id": "member_discount_missing",
+    "old": "5 if member else 0",
+    "new": "0 if member else 0"
+  },
+  {
+    "id": "member_discount_wrong",
+    "old": "5 if member else 0",
+    "new": "10 if member else 0"
+  },
+  {
+    "id": "discounts_stack",
+    "old": "percentage = 10",
+    "new": "percentage += 10"
+  },
+  {
+    "id": "save10_wrong_rate",
+    "old": "percentage = 10",
+    "new": "percentage = 9"
+  },
+  {
+    "id": "discount_rounds_nearest",
+    "old": "subtotal_cents * percentage // 100",
+    "new": "(subtotal_cents * percentage + 50) // 100"
+  },
+  {
+    "id": "discount_rounds_up",
+    "old": "subtotal_cents * percentage // 100",
+    "new": "(subtotal_cents * percentage + 99) // 100"
+  },
+  {
+    "id": "fixed_discount_wrong",
+    "old": "merchandise - 500",
+    "new": "merchandise - 499"
+  },
+  {
+    "id": "no_zero_floor",
+    "old": "max(0, merchandise - 500)",
+    "new": "merchandise - 500"
+  },
+  {
+    "id": "fixed_before_member",
+    "old": "merchandise = max(0, merchandise - 500)",
+    "new": "merchandise = max(0, subtotal_cents - 500)\n        merchandise -= merchandise * percentage // 100"
+  },
+  {
+    "id": "positive_reduced_zero_free",
+    "old": "return merchandise + shipping",
+    "new": "return 0 if merchandise == 0 else merchandise + shipping"
+  },
+  {
+    "id": "zero_subtotal_charged",
+    "old": "if subtotal_cents == 0:",
+    "new": "if subtotal_cents == -1:"
+  },
+  {
+    "id": "negative_allowed",
+    "old": " or subtotal_cents < 0",
+    "new": ""
+  },
+  {
+    "id": "bool_subtotal_allowed",
+    "old": "type(subtotal_cents) is not int",
+    "new": "not isinstance(subtotal_cents, int)"
+  },
+  {
+    "id": "member_type_unchecked",
+    "old": "if type(member) is not bool:",
+    "new": "if False:"
+  },
+  {
+    "id": "coupon_case_insensitive",
+    "old": "    if coupon not in (None,",
+    "new": "    if type(coupon) is str:\n        coupon = coupon.upper()\n    if coupon not in (None,"
+  },
+  {
+    "id": "zero_skips_validation",
+    "old": "    if type(subtotal_cents)",
+    "new": "    if subtotal_cents == 0:\n        return 0\n    if type(subtotal_cents)"
+  },
+  {
+    "id": "subtotal_subclass_allowed",
+    "old": "type(subtotal_cents) is not int",
+    "new": "not isinstance(subtotal_cents, int) or type(subtotal_cents) is bool"
+  },
+  {
+    "id": "coupon_subclass_allowed",
+    "old": "type(coupon) is not str",
+    "new": "not isinstance(coupon, str)"
+  },
+  {
+    "id": "shipping_omitted",
+    "old": "return merchandise + shipping",
+    "new": "return merchandise"
+  },
+  {
+    "id": "discount_added",
+    "old": "merchandise = subtotal_cents - discount",
+    "new": "merchandise = subtotal_cents + discount"
+  }
+]

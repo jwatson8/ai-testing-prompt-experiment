@@ -1,0 +1,43 @@
+
+test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) ... 
+  test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) (subtotal=4999) ... FAIL
+  test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) (subtotal=5000) ... FAIL
+  test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) (subtotal=5001) ... FAIL
+test_discount_combinations (test_pricing.PricingTests.test_discount_combinations) ... ok
+test_invalid_coupons_including_when_subtotal_zero (test_pricing.PricingTests.test_invalid_coupons_including_when_subtotal_zero) ... ok
+test_invalid_members_including_when_subtotal_zero (test_pricing.PricingTests.test_invalid_members_including_when_subtotal_zero) ... ok
+test_invalid_subtotals (test_pricing.PricingTests.test_invalid_subtotals) ... ok
+test_large_integer_arithmetic_and_return_type (test_pricing.PricingTests.test_large_integer_arithmetic_and_return_type) ... ok
+test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) ... ok
+test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) ... ok
+test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) ... ok
+test_zero_subtotal_with_every_valid_option (test_pricing.PricingTests.test_zero_subtotal_with_every_valid_option) ... ok
+
+======================================================================
+FAIL: test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) (subtotal=4999)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 18, in test_defaults_and_plain_shipping_threshold
+    self.assertEqual(calculate_total(subtotal), expected)
+AssertionError: 5349 != 5598
+
+======================================================================
+FAIL: test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) (subtotal=5000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 18, in test_defaults_and_plain_shipping_threshold
+    self.assertEqual(calculate_total(subtotal), expected)
+AssertionError: 5349 != 5000
+
+======================================================================
+FAIL: test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) (subtotal=5001)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-A\work\tests\test_pricing.py", line 18, in test_defaults_and_plain_shipping_threshold
+    self.assertEqual(calculate_total(subtotal), expected)
+AssertionError: 5350 != 5001
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+FAILED (failures=3)

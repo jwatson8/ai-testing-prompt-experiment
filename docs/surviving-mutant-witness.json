@@ -1,0 +1,10 @@
+{
+  "input": "calculate_total(1000)",
+  "expected": 1599,
+  "submitted": 1599,
+  "mutant": 1549,
+  "mutation": "member=False -> member=True in function signature",
+  "status": "non-equivalent behavioral fault, not an equivalent mutant",
+  "agent_suite": "passes all 11 methods on submitted and mutated versions",
+  "reason": "assert_total helper supplies member explicitly, including in the test labeled defaults"
+}

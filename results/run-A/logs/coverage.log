@@ -1,0 +1,21 @@
+{
+  "tool": "study AST coverage v1; statement nodes and If/IfExp/While outcomes; not coverage.py",
+  "statements": 21,
+  "statements_hit": 21,
+  "statement_percent": 100.0,
+  "decision_outcomes": 18,
+  "decision_outcomes_hit": 18,
+  "decision_percent": 100.0,
+  "missing_statements": [],
+  "missing_decisions": {},
+  "tests_run": 10,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}
+
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK

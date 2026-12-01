@@ -1,0 +1,16 @@
+
+test_defaults_and_plain_shipping_threshold (test_pricing.PricingTests.test_defaults_and_plain_shipping_threshold) ... ok
+test_discount_combinations (test_pricing.PricingTests.test_discount_combinations) ... ok
+test_invalid_coupons_including_when_subtotal_zero (test_pricing.PricingTests.test_invalid_coupons_including_when_subtotal_zero) ... ok
+test_invalid_members_including_when_subtotal_zero (test_pricing.PricingTests.test_invalid_members_including_when_subtotal_zero) ... ok
+test_invalid_subtotals (test_pricing.PricingTests.test_invalid_subtotals) ... ok
+test_large_integer_arithmetic_and_return_type (test_pricing.PricingTests.test_large_integer_arithmetic_and_return_type) ... ok
+test_percentage_discount_rounds_down_before_subtraction (test_pricing.PricingTests.test_percentage_discount_rounds_down_before_subtraction) ... ok
+test_positive_subtotal_reduced_to_zero_still_has_shipping (test_pricing.PricingTests.test_positive_subtotal_reduced_to_zero_still_has_shipping) ... ok
+test_shipping_uses_merchandise_after_all_discounts (test_pricing.PricingTests.test_shipping_uses_merchandise_after_all_discounts) ... ok
+test_zero_subtotal_with_every_valid_option (test_pricing.PricingTests.test_zero_subtotal_with_every_valid_option) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK

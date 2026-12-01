@@ -1,0 +1,160 @@
+commit f27ad3ee3581d86905af7419091f841dfa84423a
+Author:     AI Experiment Harness <experiment@example.invalid>
+AuthorDate: Mon Nov 30 16:17:00 2026 -0800
+Commit:     AI Experiment Harness <experiment@example.invalid>
+CommitDate: Mon Nov 30 16:17:00 2026 -0800
+
+    Agent A: implement pricing calculator and tests (normal prompt)
+    
+    Fresh isolated coding-agent output from the GitHub demonstration rerun. The experiment harness records this commit without editing the generated implementation or tests. Independent evaluation follows this frozen submission.
+---
+ src/pricing.py        |  24 ++++++++++-
+ tests/test_pricing.py | 110 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 133 insertions(+), 1 deletion(-)
+
+diff --git a/src/pricing.py b/src/pricing.py
+index 71e9f92..63ec0f5 100644
+--- a/src/pricing.py
++++ b/src/pricing.py
+@@ -1,2 +1,24 @@
+ def calculate_total(subtotal_cents, member=False, coupon=None) -> int:
+-    raise NotImplementedError
++    """Return merchandise plus shipping, expressed in integer cents."""
++    if type(subtotal_cents) is not int or subtotal_cents < 0:
++        raise ValueError("subtotal_cents must be a nonnegative built-in int")
++    if type(member) is not bool:
++        raise ValueError("member must be a built-in bool")
++    if coupon is not None and type(coupon) is not str:
++        raise ValueError("coupon must be None or a built-in str")
++    if coupon not in (None, "SAVE10", "LESS500"):
++        raise ValueError("unknown coupon")
++
++    if subtotal_cents == 0:
++        return 0
++
++    percentage = 5 if member else 0
++    if coupon == "SAVE10":
++        percentage = 10
++    discount_cents = subtotal_cents * percentage // 100
++    merchandise_cents = subtotal_cents - discount_cents
++    if coupon == "LESS500":
++        merchandise_cents = max(0, merchandise_cents - 500)
++
++    shipping_cents = 0 if merchandise_cents >= 5000 else 599
++    return merchandise_cents + shipping_cents
+diff --git a/tests/test_pricing.py b/tests/test_pricing.py
+new file mode 100644
+index 0000000..1a8e1b0
+--- /dev/null
++++ b/tests/test_pricing.py
+@@ -0,0 +1,110 @@
++import unittest
++
++from src.pricing import calculate_total
++
++
++class IntSubclass(int):
++    pass
++
++
++class StrSubclass(str):
++    pass
++
++
++class PricingTests(unittest.TestCase):
++    def test_defaults_and_plain_shipping_threshold(self):
++        for subtotal, expected in ((1, 600), (4999, 5598), (5000, 5000), (5001, 5001)):
++            with self.subTest(subtotal=subtotal):
++                self.assertEqual(calculate_total(subtotal), expected)
++
++    def test_discount_combinations(self):
++        cases = (
++            (False, None, 10000),
++            (True, None, 9500),
++            (False, "SAVE10", 9000),
++            (True, "SAVE10", 9000),
++            (False, "LESS500", 9500),
++            (True, "LESS500", 9000),
++        )
++        for member, coupon, expected in cases:
++            with self.subTest(member=member, coupon=coupon):
++                self.assertEqual(calculate_total(10000, member, coupon), expected)
++
++    def test_percentage_discount_rounds_down_before_subtraction(self):
++        cases = (
++            (19, True, None, 618),
++            (20, True, None, 618),
++            (101, True, None, 695),
++            (9, False, "SAVE10", 608),
++            (10, False, "SAVE10", 608),
++            (109, True, "SAVE10", 698),
++            (1001, True, "LESS500", 1050),
++        )
++        for subtotal, member, coupon, expected in cases:
++            with self.subTest(subtotal=subtotal, member=member, coupon=coupon):
++                self.assertEqual(calculate_total(subtotal, member, coupon), expected)
++
++    def test_shipping_uses_merchandise_after_all_discounts(self):
++        cases = (
++            (5262, True, None, 5598),
++            (5263, True, None, 5000),
++            (5554, False, "SAVE10", 5598),
++            (5555, False, "SAVE10", 5000),
++            (5554, True, "SAVE10", 5598),
++            (5555, True, "SAVE10", 5000),
++            (5499, False, "LESS500", 5598),
++            (5500, False, "LESS500", 5000),
++            (5788, True, "LESS500", 5598),
++            (5789, True, "LESS500", 5000),
++        )
++        for subtotal, member, coupon, expected in cases:
++            with self.subTest(subtotal=subtotal, member=member, coupon=coupon):
++                self.assertEqual(calculate_total(subtotal, member, coupon), expected)
++
++    def test_zero_subtotal_with_every_valid_option(self):
++        for member in (False, True):
++            for coupon in (None, "SAVE10", "LESS500"):
++                with self.subTest(member=member, coupon=coupon):
++                    self.assertEqual(calculate_total(0, member, coupon), 0)
++
++    def test_positive_subtotal_reduced_to_zero_still_has_shipping(self):
++        for subtotal, member in ((1, False), (499, False), (500, False), (500, True), (526, True)):
++            with self.subTest(subtotal=subtotal, member=member):
++                self.assertEqual(calculate_total(subtotal, member, "LESS500"), 599)
++        self.assertEqual(calculate_total(501, False, "LESS500"), 600)
++        self.assertEqual(calculate_total(527, True, "LESS500"), 600)
++
++    def test_invalid_subtotals(self):
++        for subtotal in (-1, -10000, True, False, 0.0, 100.5, "100", None, [], {}, IntSubclass(100)):
++            with self.subTest(subtotal=subtotal):
++                with self.assertRaises(ValueError):
++                    calculate_total(subtotal)
++
++    def test_invalid_members_including_when_subtotal_zero(self):
++        for subtotal in (0, 10000):
++            for member in (0, 1, None, "True", [], {}, 1.0, IntSubclass(1)):
++                with self.subTest(subtotal=subtotal, member=member):
++                    with self.assertRaises(ValueError):
++                        calculate_total(subtotal, member=member)
++
++    def test_invalid_coupons_including_when_subtotal_zero(self):
++        invalid = ("", "save10", "Save10", "less500", "SAVE10 ", " LESS500", "OTHER", 10, True, False, [], {}, b"SAVE10", StrSubclass("SAVE10"))
++        for subtotal in (0, 10000):
++            for coupon in invalid:
++                with self.subTest(subtotal=subtotal, coupon=coupon):
++                    with self.assertRaises(ValueError):
++                        calculate_total(subtotal, coupon=coupon)
++
++    def test_large_integer_arithmetic_and_return_type(self):
++        subtotal = 10**100 + 19
++        for member, coupon, percentage, fixed in ((False, None, 0, 0), (True, None, 5, 0), (True, "SAVE10", 10, 0), (True, "LESS500", 5, 500)):
++            with self.subTest(member=member, coupon=coupon):
++                total = calculate_total(subtotal, member, coupon)
++                self.assertEqual(total, subtotal - subtotal * percentage // 100 - fixed)
++                self.assertIs(type(total), int)
++        self.assertIs(type(calculate_total(0)), int)
++        self.assertIs(type(calculate_total(1)), int)
++
++
++if __name__ == "__main__":
++    unittest.main()

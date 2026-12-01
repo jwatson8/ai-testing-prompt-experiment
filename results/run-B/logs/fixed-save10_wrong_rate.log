@@ -1,0 +1,126 @@
+
+test_all_discount_combinations (test_pricing.PricingTests.test_all_discount_combinations) ... 
+  test_all_discount_combinations (test_pricing.PricingTests.test_all_discount_combinations) (member=False, coupon='SAVE10') ... FAIL
+  test_all_discount_combinations (test_pricing.PricingTests.test_all_discount_combinations) (member=True, coupon='SAVE10') ... FAIL
+test_coupon_strings_must_match_exactly_even_for_zero_subtotal (test_pricing.PricingTests.test_coupon_strings_must_match_exactly_even_for_zero_subtotal) ... ok
+test_defaults_and_plain_shipping_boundary (test_pricing.PricingTests.test_defaults_and_plain_shipping_boundary) ... ok
+test_fixed_discount_floor_and_positive_orders_still_pay_shipping (test_pricing.PricingTests.test_fixed_discount_floor_and_positive_orders_still_pay_shipping) ... ok
+test_invalid_coupon_types_even_for_zero_subtotal (test_pricing.PricingTests.test_invalid_coupon_types_even_for_zero_subtotal) ... ok
+test_invalid_members_even_for_zero_subtotal (test_pricing.PricingTests.test_invalid_members_even_for_zero_subtotal) ... ok
+test_invalid_subtotals (test_pricing.PricingTests.test_invalid_subtotals) ... ok
+test_large_amounts_keep_exact_integer_precision (test_pricing.PricingTests.test_large_amounts_keep_exact_integer_precision) ... FAIL
+test_percentage_discount_rounds_down (test_pricing.PricingTests.test_percentage_discount_rounds_down) ... 
+  test_percentage_discount_rounds_down (test_pricing.PricingTests.test_percentage_discount_rounds_down) (subtotal=10, member=False, coupon='SAVE10') ... FAIL
+  test_percentage_discount_rounds_down (test_pricing.PricingTests.test_percentage_discount_rounds_down) (subtotal=11, member=False, coupon='SAVE10') ... FAIL
+  test_percentage_discount_rounds_down (test_pricing.PricingTests.test_percentage_discount_rounds_down) (subtotal=101, member=False, coupon='SAVE10') ... FAIL
+  test_percentage_discount_rounds_down (test_pricing.PricingTests.test_percentage_discount_rounds_down) (subtotal=101, member=True, coupon='SAVE10') ... FAIL
+test_shipping_uses_discounted_merchandise (test_pricing.PricingTests.test_shipping_uses_discounted_merchandise) ... 
+  test_shipping_uses_discounted_merchandise (test_pricing.PricingTests.test_shipping_uses_discounted_merchandise) (subtotal=5554, member=False, coupon='SAVE10') ... FAIL
+  test_shipping_uses_discounted_merchandise (test_pricing.PricingTests.test_shipping_uses_discounted_merchandise) (subtotal=5555, member=False, coupon='SAVE10') ... FAIL
+  test_shipping_uses_discounted_merchandise (test_pricing.PricingTests.test_shipping_uses_discounted_merchandise) (subtotal=5555, member=True, coupon='SAVE10') ... FAIL
+test_zero_subtotal_with_every_valid_option (test_pricing.PricingTests.test_zero_subtotal_with_every_valid_option) ... ok
+
+======================================================================
+FAIL: test_all_discount_combinations (test_pricing.PricingTests.test_all_discount_combinations) (member=False, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 34, in test_all_discount_combinations
+    self.assert_total(expected, 2000, member, coupon)
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 18, in assert_total
+    self.assertEqual(expected, actual)
+AssertionError: 2399 != 2419
+
+======================================================================
+FAIL: test_all_discount_combinations (test_pricing.PricingTests.test_all_discount_combinations) (member=True, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 34, in test_all_discount_combinations
+    self.assert_total(expected, 2000, member, coupon)
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 18, in assert_total
+    self.assertEqual(expected, actual)
+AssertionError: 2399 != 2419
+
+======================================================================
+FAIL: test_large_amounts_keep_exact_integer_precision (test_pricing.PricingTests.test_large_amounts_keep_exact_integer_precision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 78, in test_large_amounts_keep_exact_integer_precision
+    self.assert_total(900_000_000_000_000_018, subtotal, True, "SAVE10")
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 18, in assert_total
+    self.assertEqual(expected, actual)
+AssertionError: 900000000000000018 != 910000000000000018
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down (test_pricing.PricingTests.test_percentage_discount_rounds_down) (subtotal=10, member=False, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 72, in test_percentage_discount_rounds_down
+    self.assert_total(expected, subtotal, member, coupon)
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 18, in assert_total
+    self.assertEqual(expected, actual)
+AssertionError: 608 != 609
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down (test_pricing.PricingTests.test_percentage_discount_rounds_down) (subtotal=11, member=False, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 72, in test_percentage_discount_rounds_down
+    self.assert_total(expected, subtotal, member, coupon)
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 18, in assert_total
+    self.assertEqual(expected, actual)
+AssertionError: 609 != 610
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down (test_pricing.PricingTests.test_percentage_discount_rounds_down) (subtotal=101, member=False, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 72, in test_percentage_discount_rounds_down
+    self.assert_total(expected, subtotal, member, coupon)
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 18, in assert_total
+    self.assertEqual(expected, actual)
+AssertionError: 690 != 691
+
+======================================================================
+FAIL: test_percentage_discount_rounds_down (test_pricing.PricingTests.test_percentage_discount_rounds_down) (subtotal=101, member=True, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 72, in test_percentage_discount_rounds_down
+    self.assert_total(expected, subtotal, member, coupon)
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 18, in assert_total
+    self.assertEqual(expected, actual)
+AssertionError: 690 != 691
+
+======================================================================
+FAIL: test_shipping_uses_discounted_merchandise (test_pricing.PricingTests.test_shipping_uses_discounted_merchandise) (subtotal=5554, member=False, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 54, in test_shipping_uses_discounted_merchandise
+    self.assert_total(expected, subtotal, member, coupon)
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 18, in assert_total
+    self.assertEqual(expected, actual)
+AssertionError: 5598 != 5055
+
+======================================================================
+FAIL: test_shipping_uses_discounted_merchandise (test_pricing.PricingTests.test_shipping_uses_discounted_merchandise) (subtotal=5555, member=False, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 54, in test_shipping_uses_discounted_merchandise
+    self.assert_total(expected, subtotal, member, coupon)
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 18, in assert_total
+    self.assertEqual(expected, actual)
+AssertionError: 5000 != 5056
+
+======================================================================
+FAIL: test_shipping_uses_discounted_merchandise (test_pricing.PricingTests.test_shipping_uses_discounted_merchandise) (subtotal=5555, member=True, coupon='SAVE10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 54, in test_shipping_uses_discounted_merchandise
+    self.assert_total(expected, subtotal, member, coupon)
+  File "C:\Users\RAC\.codex\.chatgpt-projects\g-p-6ab720f71600819191ae838baa4c0ff8\pricing-rerun-private\results\run-B\work\tests\test_pricing.py", line 18, in assert_total
+    self.assertEqual(expected, actual)
+AssertionError: 5000 != 5056
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.006s
+
+FAILED (failures=10)

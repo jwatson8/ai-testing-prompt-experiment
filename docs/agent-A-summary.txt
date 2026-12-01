@@ -1,0 +1,8 @@
+Fresh normal-prompt agent completion summary:
+Implemented src/pricing.py with strict argument validation, integer discounts, coupon handling, and shipping rules.
+Added tests/test_pricing.py: 10 unittest tests covering valid combinations, rounding, shipping boundaries, zero amounts, invalid types and strings, subclasses, and large integers.
+Commands run:
+- Provided Python interpreter with -m unittest discover -s tests -v: all 10 tests passed.
+- git diff --check: passed.
+- git status --short: only the permitted implementation and test files changed.
+No known issues. No commits, configuration changes, network access, or mutation testing.
