@@ -43,8 +43,8 @@ additional methods did not improve the original pilot's measured detection.
 
 ## Inspect the exact original tests
 
-- [Normal-prompt original tests](../../tree/pilot-agent-a/tests/test_pricing.py)
-- [Testing-focused original tests](../../tree/pilot-agent-b/tests/test_pricing.py)
+- [Normal-prompt original tests](https://github.com/jwatson8/ai-testing-prompt-experiment/blob/pilot-agent-a/tests/test_pricing.py)
+- [Testing-focused original tests](https://github.com/jwatson8/ai-testing-prompt-experiment/blob/pilot-agent-b/tests/test_pricing.py)
 
 The fresh rerun has different counts: 10 versus 11 methods. In that rerun, the
 testing-focused suite missed a default-argument mutation because its helper always
